@@ -61,3 +61,5 @@ window.EducaAPI = {
   put: (caminho, dados) => requisicaoAPI(caminho, { method: 'PUT', body: JSON.stringify(dados) }),
   delete: caminho => requisicaoAPI(caminho, { method: 'DELETE' })
 };
+
+//.//
