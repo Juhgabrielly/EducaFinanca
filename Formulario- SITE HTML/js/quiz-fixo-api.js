@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
     const correspondencia = window.location.pathname.match(/quiz(\d+)\.html$/i);
     const numero = correspondencia ? Number(correspondencia[1]) : 0;
@@ -60,19 +61,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 EducaAPI.get('/quizzes/listar')
             ]);
 
-            const nomes = {
-                1: 'Planejamento e Organização Financeira',
-                2: 'Gestão de Dívidas e Créditos',
-                3: 'Investimento',
-                4: 'Matemática Financeira',
-                5: 'Educação Financeira Empresarial',
-                6: 'Psicologia Econômica'
+            const cursoIds = {
+                1: 9,
+                2: 10,
+                3: 11,
+                4: 12,
+                5: 13,
+                6: 14
             };
 
+            const cursoId = cursoIds[numero];
+
+            if (!cursoId) {
+                throw new Error('Página de quiz não reconhecida.');
+            }
+
             const curso = (cursos || []).find(item =>
-                normalizarQuiz(item.titulo) ===
-                normalizarQuiz(nomes[numero]) &&
-                (numero !== 4 || Number(item.id) === 2)
+                Number(item.id) === cursoId
             );
 
             if (!curso) {
