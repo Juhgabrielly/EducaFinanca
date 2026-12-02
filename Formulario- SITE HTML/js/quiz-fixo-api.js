@@ -176,3 +176,4 @@ function normalizarQuiz(valor) {
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();
 }
+teste
